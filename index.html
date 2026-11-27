@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>ERICASTHRO AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px;text-align:center;
+ border-bottom:1px solid #b58b35;
+}
+.logo{font-size:27px;font-weight:bold;color:#e6bd62}
+header p{color:#aaa;font-size:12px}
+main{padding:20px;max-width:650px;margin:auto}
+h2{color:#e6bd62}
+.welcome{
+ background:#171717;padding:22px;
+ border:1px solid #a98437;border-radius:15px;
+ text-align:center;margin-top:20px;
+}
+.welcome h1{color:#e6bd62;font-size:25px}
+.tools{display:flex;gap:10px;margin:20px 0}
+.tools button{
+ flex:1;padding:15px 5px;
+ background:#191919;color:#e6bd62;
+ border:1px solid #a98437;border-radius:10px;
+}
+#chat{
+ height:300px;overflow-y:auto;
+ background:#111;padding:12px;
+ border-radius:12px;margin-top:15px;
+}
+.msg{padding:12px;margin:9px 0;border-radius:10px}
+.user{background:#493817;text-align:right}
+.ai{background:#222}
+form{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:14px;
+ background:#191919;color:white;
+ border:1px solid #777;border-radius:10px;
+}
+.send{
+ background:#d6aa4d;color:black;
+ border:0;padding:12px;border-radius:10px;
+ font-weight:bold;
+}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">👑 ERICASTHRO AI</div>
+ <p>YOUR INTELLIGENCE. YOUR CREATIVITY. YOUR FUTURE.</p>
+</header>
+<main>
+ <section class="welcome">
+  <h1>Bienvenue sur ERICASTHRO AI</h1>
+  <p>Ton intelligence artificielle personnelle.</p>
+  <p>Discute, découvre et crée.</p>
+ </section>
+
+ <div class="tools">
+  <button onclick="alert('Le générateur vidéo sera bientôt connecté !')">🎬 Vidéo IA</button>
+  <button onclick="alert('Le générateur image sera bientôt connecté !')">🎨 Image IA</button>
+ </div>
+
+ <h2>💬 Assistant intelligent</h2>
+ <div id="chat">
+  <div class="msg ai">
+   Bonjour ! Je suis ERICASTHRO AI.
+   Comment puis-je t'aider aujourd'hui ?
+  </div>
+ </div>
+
+ <form id="form">
+  <input id="message" placeholder="Pose-moi une question..." required>
+  <button class="send" type="submit">Envoyer</button>
+ </form>
+</main>
+<footer>© 2026 ERICASTHRO AI — Tous droits réservés</footer>
+<script>
+const form=document.getElementById("form");
+const input=document.getElementById("message");
+const chat=document.getElementById("chat");
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+ const value=input.value.trim();
+ if(!value)return;
+ const user=document.createElement("div");
+ user.className="msg user";
+ user.textContent=value;
+ chat.appendChild(user);
+ const reply=document.createElement("div");
+ reply.className="msg ai";
+ reply.textContent="Merci pour ta question ! Mon intelligence artificielle sera bientôt connectée. 👑";
+ chat.appendChild(reply);
+ input.value="";
+ chat.scrollTop=chat.scrollHeight;
+});
+</script>
+</body>
+</html>
